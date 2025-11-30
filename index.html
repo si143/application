@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoSparkle - Learn, Play, Save the Planet</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="logo-container">
+            <div class="logo">🌱</div>
+        </div>
+        <h1>Welcome to EcoSparkle</h1>
+        <p>Learn, Play, and Save Our Planet Together!</p>
+        <button class="btn btn-primary" onclick="showLogin()">Get Started</button>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="auth-screen" id="authScreen">
+        <div class="auth-container">
+            <div class="logo-container" style="animation: none;">
+                <div class="logo" style="width: 80px; height: 80px; font-size: 40px;">🌱</div>
+            </div>
+            <h2 id="authTitle">Login to EcoSparkle</h2>
+            <form id="authForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" placeholder="Enter your username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    <span id="authBtnText">Login</span>
+                </button>
+            </form>
+            <div class="auth-toggle">
+                <span id="toggleText">Don't have an account?</span>
+                <a onclick="toggleAuthMode()">Register here</a>
+            </div>
+            <div class="auth-toggle" style="margin-top: 10px;">
+                <span>Are you a teacher?</span>
+                <a onclick="showTeacherLogin()">Teacher Login</a> | <a onclick="showTeacherRegister()">Teacher Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Screen -->
+    <div class="auth-screen" id="registerScreen">
+        <div class="auth-container">
+            <div class="logo-container" style="animation: none;">
+                <div class="logo" style="width: 80px; height: 80px; font-size: 40px;">🌱</div>
+            </div>
+            <h2>Register for EcoSparkle</h2>
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="dateOfBirth" required>
+                </div>
+                <div class="form-group">
+                    <label>School Name</label>
+                    <input type="text" id="schoolName" placeholder="Enter your school name" required>
+                </div>
+                <div class="form-group">
+                    <label>Language Preference</label>
+                    <select id="language" required>
+                        <option value="">Select Language</option>
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Marathi">Marathi</option>
+                        <option value="Bengali">Bengali</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Grade</label>
+                    <select id="grade" required>
+                        <option value="">Select Grade</option>
+                        <option value="1">Grade 1</option>
+                        <option value="2">Grade 2</option>
+                        <option value="3">Grade 3</option>
+                        <option value="4">Grade 4</option>
+                        <option value="5">Grade 5</option>
+                        <option value="6">Grade 6</option>
+                        <option value="7">Grade 7</option>
+                        <option value="8">Grade 8</option>
+                        <option value="9">Grade 9</option>
+                        <option value="10">Grade 10</option>
+                        <option value="11">Grade 11</option>
+                        <option value="12">Grade 12</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" placeholder="Create a password" required>
+                </div>
+                <div class="form-group">
+                    <label>State</label>
+                    <select id="state" required>
+                        <option value="">Select State</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Chhattisgarh">Chhattisgarh</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Manipur">Manipur</option>
+                        <option value="Meghalaya">Meghalaya</option>
+                        <option value="Mizoram">Mizoram</option>
+                        <option value="Nagaland">Nagaland</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Tripura">Tripura</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="West Bengal">West Bengal</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    Register
+                </button>
+            </form>
+            <div class="auth-toggle">
+                <span>Already have an account?</span>
+                <a onclick="toggleAuthMode()">Login here</a>
+            </div>
+            <div class="auth-toggle" style="margin-top: 10px;">
+                <span>Are you a teacher?</span>
+                <a onclick="showTeacherLogin()">Teacher Login</a> | <a onclick="showTeacherRegister()">Teacher Register</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Login Screen -->
+    <div class="auth-screen" id="teacherLoginScreen">
+        <div class="auth-container">
+            <div class="logo-container" style="animation: none;">
+                <div class="logo" style="width: 80px; height: 80px; font-size: 40px;">👨‍🏫</div>
+            </div>
+            <h2 id="teacherAuthTitle">Teacher Login</h2>
+            <form id="teacherLoginForm" onsubmit="handleTeacherLogin(event)">
+                <div class="form-group">
+                    <label>Teacher Name</label>
+                    <input type="text" id="teacherName" placeholder="Enter your teacher name" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="teacherPassword" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    <span id="teacherAuthBtnText">Login as Teacher</span>
+                </button>
+            </form>
+            <div class="auth-toggle">
+                <span id="teacherToggleText">Don't have an account?</span>
+                <a onclick="toggleTeacherAuthMode()">Register here</a>
+            </div>
+            <div class="auth-toggle" style="margin-top: 10px;">
+                <span>Back to student login?</span>
+                <a onclick="showStudentLogin()">Student Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Register Screen -->
+    <div class="auth-screen" id="teacherRegisterScreen">
+        <div class="auth-container">
+            <div class="logo-container" style="animation: none;">
+                <div class="logo" style="width: 80px; height: 80px; font-size: 40px;">👨‍🏫</div>
+            </div>
+            <h2>Teacher Registration</h2>
+            <form id="teacherRegisterForm" onsubmit="handleTeacherRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="teacherFullName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" id="teacherDateOfBirth" required>
+                </div>
+                <div class="form-group">
+                    <label>Teacher Name</label>
+                    <input type="text" id="teacherRegName" placeholder="Choose a teacher name" required>
+                </div>
+                <div class="form-group">
+                    <label>School/Organization</label>
+                    <input type="text" id="teacherSchool" placeholder="Enter your school or organization" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="teacherSubject" required>
+                        <option value="">Select Subject</option>
+                        <option value="Environmental Science">Environmental Science</option>
+                        <option value="Biology">Biology</option>
+                        <option value="Geography">Geography</option>
+                        <option value="General Science">General Science</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="teacherRegPassword" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 20px;">
+                    Register as Teacher
+                </button>
+            </form>
+            <div class="auth-toggle">
+                <span>Already have an account?</span>
+                <a onclick="toggleTeacherAuthMode()">Login here</a>
+            </div>
+            <div class="auth-toggle" style="margin-top: 10px;">
+                <span>Back to student login?</span>
+                <a onclick="showStudentLogin()">Student Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div class="main-screen" id="mainScreen">
+        <div class="container">
+            <div class="header">
+                <div class="header-left">
+                    <div class="header-logo">🌱</div>
+                    <div class="header-title">
+                        <h1>EcoSparkle <span style="color: gold;">✨</span></h1>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Student</div>
+                        <div class="user-points">⭐ <span id="userPoints">0</span> Points</div>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+
+            <div class="nav-menu">
+                <button class="nav-btn active" onclick="showSection('home')">🏠 Home</button>
+                <button class="nav-btn" onclick="showSection('modules')">📚 Environmental Modules</button>
+                <button class="nav-btn" onclick="showSection('challenges')">🌍 Challenges</button>
+                <button class="nav-btn" onclick="showSection('quiz')">❓ Quiz</button>
+                <button class="nav-btn" onclick="showSection('notes')">📝 Notes</button>
+                <button class="nav-btn" onclick="showSection('games')">🎮 Games</button>
+                <button class="nav-btn" onclick="showSection('leaderboard')">🏆 Leaderboard</button>
+                <button class="nav-btn" onclick="showSection('profile')">👤 Profile</button>
+            </div>
+
+            <div class="content-area">
+                <!-- Home Section -->
+                <div class="section active" id="homeSection">
+                    <h2 style="color: #667eea; margin-bottom: 20px;">Welcome to Your Environmental Learning Journey! 🌍</h2>
+                    <p style="font-size: 1.1em; line-height: 1.8; color: #666; margin-bottom: 30px;">
+                        Take on real-world challenges, play educational games, and become an environmental champion!
+                    </p>
+                    <div class="games-grid">
+                        <div class="game-card" onclick="showSection('challenges')">
+                            <div class="game-icon">🌍</div>
+                            <div class="game-title">Real Challenges</div>
+                            <p>Make a Real Difference</p>
+                        </div>
+                        <div class="game-card" onclick="showSection('games')">
+                            <div class="game-icon">🎮</div>
+                            <div class="game-title">Play Games</div>
+                            <p>Learn While Having Fun</p>
+                        </div>
+                        <div class="game-card" onclick="showSection('leaderboard')">
+                            <div class="game-icon">🏆</div>
+                            <div class="game-title">Leaderboard</div>
+                            <p>Track Your Progress</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modules Section -->
+                <div class="section" id="modulesSection">
+                    <h2 style="color: #667eea; margin-bottom: 20px;">📚 Environmental Modules</h2>
+                    <p style="color: #666; margin-bottom: 30px;">Explore articles, videos, and tools to deepen your environmental knowledge!</p>
+                    <div class="modules-grid" id="modulesList"></div>
+
+                    <!-- Module Content Display -->
+                    <div class="module-content-display" id="moduleContent" style="display: none;">
+                        <div class="module-theory" id="moduleTheory"></div>
+                        <div class="module-quiz" id="moduleQuiz" style="display: none;"></div>
+                        <button class="btn btn-primary" id="startModuleQuiz" style="margin-top: 20px;">Take Quiz</button>
+                        <button class="btn" onclick="backToModules()" style="margin-top: 20px; margin-left: 10px;">Back to Modules</button>
+                    </div>
+                </div>
+
+                <!-- Real World Challenges Section -->
+                <div class="section" id="challengesSection">
+                    <h2 style="color: #667eea; margin-bottom: 20px;">🌍 Real-World Environmental Challenges</h2>
+                    <p style="color: #666; margin-bottom: 30px;">Complete these real-world activities to make a difference and earn points!</p>
+                    <div class="challenge-grid" id="challengesList"></div>
+                </div>
+
+                <!-- Quiz Section -->
+                <div class="section" id="quizSection">
+                    <h2 style="color: #667eea; margin-bottom: 20px;">❓ Environmental Quiz</h2>
+                    <p style="color: #666; margin-bottom: 30px;">Test your environmental knowledge with our comprehensive quizzes!</p>
+                    <div class="quiz-menu" id="quizMenu">
+                        <div class="games-grid">
+                            <div class="game-card" onclick="startQuiz('general')">
+                                <div class="game-icon">🌍</div>
+                                <div class="game-title">General Knowledge</div>
+                                <p>Basic environmental facts</p>
+                            </div>
+                            <div class="game-card" onclick="startQuiz('climate')">
+                                <div class="game-icon">🌡️</div>
+                                <div class="game-title">Climate Change</div>
+                                <p>Understanding global warming</p>
+                            </div>
+                            <div class="game-card" onclick="startQuiz('waste')">
+                                <div class="game-icon">♻️</div>
+                                <div class="game-title">Waste Management</div>
+                                <p>Recycling and waste facts</p>
+                            </div>
+                            <div class="game-card" onclick="startQuiz('biodiversity')">
+                                <div class="game-icon">🦋</div>
+                                <div class="game-title">Biodiversity</div>
+                                <p>Life on Earth</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Game Container -->
+                    <div class="quiz-container" id="quizGame">
+                        <h2 style="color: #667eea;">Quiz Challenge</h2>
+                        <div class="game-score">Score: <span id="quizScore">0</span> | Question: <span id="quizQuestion">1</span>/<span id="totalQuestions">10</span></div>
+                        <div id="quizContent"></div>
+                        <button class="btn btn-primary" onclick="backToQuiz()" style="margin-top: 20px;">Back to Quiz Menu</button>
+                    </div>
+                </div>
+
+                <!-- Notes Section -->
+                <div class="section" id="notesSection">
+                    <h2 style="color: #667eea; margin-bottom: 20px;">📝 My Notes</h2>
+                    <p style="color: #666; margin-bottom: 30px;">Keep track of your environmental learning journey!</p>
+
+                    <div class="notes-controls" style="margin-bottom: 20px;">
+                        <button class="btn btn-primary" onclick="createNewNote()">+ New Note</button>
+                        <input type="text" id="noteSearch" placeholder="Search notes..." style="padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px; margin-left: 10px; width: 200px;">
+                    </div>
+
+                    <div class="notes-list" id="notesList">
+                        <!-- Notes will be loaded here -->
+                    </div>
+
+                    <!-- Note Editor Page -->
+                    <div class="note-editor" id="noteEditor" style="display: none;">
+                        <h3 style="color: #667eea; margin-bottom: 20px;">Create New Note</h3>
+                        <textarea id="noteEditorContent" placeholder="Write your note here..." style="width: 100%; height: 300px; padding: 15px; border: 2px solid #e5e7eb; border-radius: 8px; font-family: inherit; font-size: 1.1em; resize: vertical;"></textarea>
+                        <div style="margin-top: 20px; text-align: right;">
+                            <button class="btn" onclick="cancelNoteEditor()" style="margin-right: 10px;">Cancel</button>
+                            <button class="btn btn-primary" onclick="addNote()">Add Note</button>
+                        </div>
+                    </div>
+
+                    <!-- Note Editor Modal -->
+                    <div class="note-modal" id="noteModal" style="display: none;">
+                        <div class="note-modal-content">
+                            <div class="note-modal-header">
+                                <h3 id="noteModalTitle">Create New Note</h3>
+                                <button onclick="closeNoteModal()" style="background: none; border: none; font-size: 1.5em; cursor: pointer;">×</button>
+                            </div>
+                            <div class="note-modal-body">
+                                <input type="text" id="noteTitle" placeholder="Note Title" style="width: 100%; padding: 10px; margin-bottom: 15px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1.1em;">
+                                <textarea id="noteContent" placeholder="Write your note here..." style="width: 100%; height: 200px; padding: 10px; border: 2px solid #e5e7eb; border-radius: 8px; font-family: inherit; resize: vertical;"></textarea>
+                                <div style="margin-top: 15px;">
+                                    <label style="display: block; margin-bottom: 5px; color: #666;">Category:</label>
+                                    <select id="noteCategory" style="padding: 8px; border: 2px solid #e5e7eb; border-radius: 8px;">
+                                        <option value="general">General</option>
+                                        <option value="climate">Climate Change</option>
+                                        <option value="waste">Waste Management</option>
+                                        <option value="biodiversity">Biodiversity</option>
+                                        <option value="energy">Energy</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="note-modal-footer" style="margin-top: 20px; text-align: right;">
+                                <button class="btn" onclick="closeNoteModal()" style="margin-right: 10px;">Cancel</button>
+                                <button class="btn btn-primary" onclick="saveNote()">Save Note</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Games Section -->
+                <div class="section" id="gamesSection">
+                    <div id="gamesMenu">
+                        <h2 style="color: #667eea; margin-bottom: 20px;">Choose Your Game</h2>
+                        <div class="games-grid">
+                             <div class="game-card" onclick="startGame('ecoSnake')">
+                                 <div class="game-icon">🐍</div>
+                                 <div class="game-title">Eco Snake</div>
+                                 <p>Collect eco items</p>
+                             </div>
+                             <div class="game-card" onclick="startGame('recycling')">
+                                 <div class="game-icon">♻️</div>
+                                 <div class="game-title">Recycling Sort</div>
+                                 <p>Sort waste correctly</p>
+                             </div>
+                             <div class="game-card" onclick="startGame('puzzle')">
+                                 <div class="game-icon">🧩</div>
+                                 <div class="game-title">Eco Puzzle</div>
+                                 <p>Match eco items</p>
+                             </div>
+                         </div>
+                    </div>
+
+                    <!-- Eco Snake Game -->
+                    <div class="game-container" id="ecoSnakeGame">
+                        <h2 style="color: #667eea;">🐍 Eco Snake</h2>
+                        <p style="color: #666; margin-bottom: 15px;">Use Arrow Keys to collect eco-friendly items!</p>
+                        <div class="game-score">Score: <span id="snakeScore">0</span></div>
+                        <canvas id="snakeCanvas" width="400" height="400"></canvas>
+                        <button class="btn btn-primary" onclick="backToGames()" style="margin-top: 20px;">Back to Games</button>
+                    </div>
+
+                    <!-- Recycling Sort Game -->
+                    <div class="game-container" id="recyclingGame">
+                        <h2 style="color: #667eea;">♻️ Recycling Sort Challenge</h2>
+                        <div class="game-score">Score: <span id="recyclingScore">0</span> | Sorted: <span id="itemsSorted">0</span>/10</div>
+                        <div class="recycling-container">
+                            <div class="recycling-bin bin-organic" onclick="sortWaste('organic')">
+                                <div class="bin-icon">🍃</div>
+                                <div class="bin-label">Organic</div>
+                            </div>
+                            <div class="recycling-bin bin-plastic" onclick="sortWaste('plastic')">
+                                <div class="bin-icon">🥤</div>
+                                <div class="bin-label">Plastic</div>
+                            </div>
+                            <div class="recycling-bin bin-paper" onclick="sortWaste('paper')">
+                                <div class="bin-icon">📄</div>
+                                <div class="bin-label">Paper</div>
+                            </div>
+                            <div class="recycling-bin bin-general" onclick="sortWaste('general')">
+                                <div class="bin-icon">🗑️</div>
+                                <div class="bin-label">General</div>
+                            </div>
+                        </div>
+                        <div class="waste-items" id="wasteItems"></div>
+                        <button class="btn btn-primary" onclick="resetRecycling()" style="margin-top: 20px;">Reset</button>
+                        <button class="btn btn-primary" onclick="backToGames()">Back to Games</button>
+                    </div>
+
+
+                    <!-- Eco Puzzle Game -->
+                    <div class="game-container" id="puzzleGame">
+                        <h2 style="color: #667eea;">🧩 Eco Puzzle Challenge</h2>
+                        <div class="game-score">Moves: <span id="puzzleMoves">0</span> | Matches: <span id="puzzleMatches">0</span>/8</div>
+                        <div class="puzzle-container">
+                            <div class="puzzle-grid" id="puzzleGrid"></div>
+                        </div>
+                        <button class="btn btn-primary" onclick="resetPuzzle()" style="margin-top: 20px;">Reset</button>
+                        <button class="btn btn-primary" onclick="backToGames()">Back to Games</button>
+                    </div>
+
+                    <!-- Interactive Biodiversity Map -->
+                    <div class="game-container" id="biodiversityMap">
+                        <h2 style="color: #667eea;">🗺️ Biodiversity Hotspots Interactive Map</h2>
+                        <p style="color: #666; margin-bottom: 20px;">Click on the hotspots to learn about biodiversity in different regions!</p>
+                        <div class="map-container">
+                            <svg id="worldMap" viewBox="0 0 1000 500" style="width: 100%; height: auto; border: 2px solid #e5e7eb; border-radius: 10px;">
+                                <!-- Background -->
+                                <rect width="1000" height="500" fill="#e0f2fe"/>
+
+                                <!-- Continents simplified -->
+                                <!-- North America -->
+                                <path d="M100,100 L300,80 L350,150 L320,200 L250,180 L200,220 L150,200 Z" fill="#10b981" stroke="#059669" stroke-width="2" class="map-region" data-region="north-america"/>
+                                <!-- South America -->
+                                <path d="M300,200 L350,150 L400,300 L380,400 L320,420 L300,350 Z" fill="#f59e0b" stroke="#d97706" stroke-width="2" class="map-region" data-region="south-america"/>
+                                <!-- Europe -->
+                                <path d="M450,80 L550,70 L580,120 L560,140 L520,130 L480,110 Z" fill="#3b82f6" stroke="#2563eb" stroke-width="2" class="map-region" data-region="europe"/>
+                                <!-- Africa -->
+                                <path d="M480,150 L580,140 L620,300 L600,400 L520,420 L480,350 Z" fill="#ef4444" stroke="#dc2626" stroke-width="2" class="map-region" data-region="africa"/>
+                                <!-- Asia -->
+                                <path d="M580,70 L750,60 L800,150 L780,200 L700,180 L650,120 Z" fill="#8b5cf6" stroke="#7c3aed" stroke-width="2" class="map-region" data-region="asia"/>
+                                <!-- Australia -->
+                                <path d="M750,300 L850,280 L880,350 L860,380 L800,370 Z" fill="#06b6d4" stroke="#0891b2" stroke-width="2" class="map-region" data-region="australia"/>
+                            </svg>
+                        </div>
+                        <div id="mapInfo" style="margin-top: 20px; padding: 20px; background: #f9fafb; border-radius: 10px; display: none;">
+                            <h3 id="regionTitle" style="color: #667eea; margin-bottom: 10px;"></h3>
+                            <p id="regionInfo"></p>
+                            <div id="regionStats" style="margin-top: 15px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;"></div>
+                        </div>
+                        <button class="btn btn-primary" onclick="backToGames()">Back to Games</button>
+                    </div>
+                </div>
+
+                <!-- Leaderboard Section -->
+                <div class="section" id="leaderboardSection">
+                    <h2 style="color: #667eea; margin-bottom: 20px;">🏆 Top Environmental Champions</h2>
+                    <div id="leaderboardContent"></div>
+                </div>
+
+
+
+                <!-- Profile Section -->
+                <div class="section" id="profileSection">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 15px; color: white; margin-bottom: 30px;">
+                        <h3 id="profileName" style="font-size: 1.8em; margin-bottom: 10px;">maheesha</h3>
+                        <div style="font-size: 2em; margin-top: 15px;">⭐ <span id="profilePoints">50</span> Points</div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+                        <div style="background: #f9fafb; padding: 20px; border-radius: 10px;">
+                            <strong>Date of Birth:</strong>
+                            <p id="profileDateOfBirth" style="margin-top: 5px;">Date of Birth</p>
+                        </div>
+                        <div style="background: #f9fafb; padding: 20px; border-radius: 10px;">
+                            <strong>School Name:</strong>
+                            <p id="profileSchoolName" style="margin-top: 5px;">School Name</p>
+                        </div>
+                        <div style="background: #f9fafb; padding: 20px; border-radius: 10px;">
+                            <strong>Language:</strong>
+                            <p id="profileLanguage" style="margin-top: 5px;">English</p>
+                        </div>
+                        <div style="background: #f9fafb; padding: 20px; border-radius: 10px;">
+                            <strong>Grade:</strong>
+                            <p id="profileGrade" style="margin-top: 5px;">Grade 1</p>
+                        </div>
+                        <div style="background: #f9fafb; padding: 20px; border-radius: 10px;">
+                            <strong>State:</strong>
+                            <p id="profileState" style="margin-top: 5px;">State</p>
+                        </div>
+                        <div style="background: #f9fafb; padding: 20px; border-radius: 10px;">
+                            <strong>Games Played:</strong>
+                            <p id="profileGames" style="margin-top: 5px;">0</p>
+                        </div>
+                        <div style="background: #f9fafb; padding: 20px; border-radius: 10px;">
+                            <strong>Challenges Completed:</strong>
+                            <p id="profileChallenges" style="margin-top: 5px;">0</p>
+                        </div>
+                        <div style="background: #f9fafb; padding: 20px; border-radius: 10px;">
+                            <strong>Member Since:</strong>
+                            <p style="margin-top: 5px;">2025</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Dashboard -->
+    <div class="teacher-screen" id="teacherScreen" style="display: none;">
+        <div class="container">
+            <div class="header">
+                <div class="header-left">
+                    <div class="header-logo">👨‍🏫</div>
+                    <div class="header-title">
+                        <h1>Teacher Dashboard <span style="color: gold;">✨</span></h1>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <div class="user-name" id="teacherHeaderName">Teacher</div>
+                    </div>
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Teacher Navigation Menu -->
+            <div class="nav-menu teacher-nav" id="teacherNav">
+                <button class="nav-btn active" onclick="showTeacherSection('progress')">📊 Student Progress</button>
+                <button class="nav-btn" onclick="showTeacherSection('overview')">📈 Overview</button>
+                <button class="nav-btn" onclick="showTeacherSection('reports')">📋 Reports</button>
+                <button class="nav-btn" onclick="showTeacherSection('profile')">👤 Profile</button>
+            </div>
+
+            <!-- Teacher Dashboard Content -->
+            <div class="teacher-dashboard" id="teacherDashboard">
+
+                <!-- Progress Filters -->
+                <div class="progress-filters" style="background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); padding: 20px; border-radius: 15px; margin-bottom: 30px;">
+                    <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
+                        <div>
+                            <label style="color: #333; font-weight: bold; margin-right: 10px;">Filter:</label>
+                            <select id="progressFilter" onchange="filterStudents()" style="padding: 8px; border-radius: 8px; border: 2px solid #e5e7eb;">
+                                <option value="all">All Students</option>
+                                <option value="active">Most Active</option>
+                                <option value="inactive">Needs Attention</option>
+                                <option value="recent">Recently Joined</option>
+                                <option value="highachievers">High Achievers</option>
+                            </select>
+                        </div>
+                        <div>
+                            <input type="text" id="studentSearch" placeholder="Search by name..." onkeyup="searchStudents()" style="padding: 8px; border-radius: 8px; border: 2px solid #e5e7eb; width: 200px;">
+                        </div>
+                        <button class="btn btn-primary" onclick="refreshStudentData()" style="margin-left: auto;">🔄 Refresh Data</button>
+                    </div>
+                </div>
+
+                <!-- Progress Alerts -->
+                <div class="progress-alerts" style="margin-bottom: 30px;">
+                    <div id="alertsContainer"></div>
+                </div>
+
+                <!-- Student Progress Table -->
+                <div class="progress-table-container">
+                    <table class="student-progress-table" id="studentProgressTable">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Games Completed</th>
+                                <th>Challenges Completed</th>
+                                <th>Current Level</th>
+                                <th>Progress %</th>
+                                <th>Last Activity</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentProgressBody">
+                            <!-- Student data will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Teacher Overview Section -->
+            <div class="section" id="teacherOverviewSection" style="display: none;">
+                <h2 style="color: #667eea; margin-bottom: 20px;">📈 Class Overview</h2>
+                <div id="teacherOverviewContent"></div>
+            </div>
+
+            <!-- Teacher Reports Section -->
+            <div class="section" id="teacherReportsSection" style="display: none;">
+                <h2 style="color: #667eea; margin-bottom: 20px;">📋 Reports</h2>
+                <div style="margin-bottom: 20px;">
+                    <select id="reportType" style="padding: 10px; border-radius: 8px; border: 2px solid #e5e7eb; margin-right: 10px;">
+                        <option value="performance">Performance Report</option>
+                        <option value="activity">Activity Report</option>
+                        <option value="achievement">Achievement Report</option>
+                        <option value="progress">Progress Report</option>
+                    </select>
+                    <select id="reportPeriod" style="padding: 10px; border-radius: 8px; border: 2px solid #e5e7eb; margin-right: 10px;">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="generateReport()">Generate Report</button>
+                    <button class="btn" onclick="exportReport()" style="margin-left: 10px;">Export CSV</button>
+                </div>
+                <div id="reportContent"></div>
+            </div>
+
+            <!-- Teacher Profile Section -->
+            <div class="section" id="teacherProfileSection" style="display: none;">
+                <h2 style="color: #667eea; margin-bottom: 20px;">👤 Teacher Profile</h2>
+                <div id="teacherProfileContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Details Modal -->
+    <div class="modal" id="studentDetailsModal" style="display: none;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h2 id="studentModalTitle" style="color: #667eea; margin: 0;">Student Details</h2>
+                <button onclick="closeStudentModal()" style="background: none; border: none; font-size: 2em; cursor: pointer; color: #666;">×</button>
+            </div>
+
+            <div id="studentDetailsContent">
+                <!-- Student details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
